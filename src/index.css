@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --museon-canvas: #FBF9F5;
+  --museon-surface: #FFFFFF;
+  --museon-limestone: #F2EDE4;
+  --museon-border: #E5DDD0;
+  --museon-ink: #1C1917;
+  --museon-ink-muted: #57534E;
+  --museon-accent: #9A3412;
+  --museon-accent-hover: #7C2D12;
+  --museon-bronze: #B45309;
+  --museon-forest: #14532D;
+  --museon-lapis: #1E3A8A;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--museon-canvas);
+    color: var(--museon-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes badgeShimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  55%, 100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.sisa-shimmer-bar {
+  animation: badgeShimmerSweep 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sisa-shimmer-bar {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-ticket-only {
+    box-shadow: none !important;
+    border: 1px solid #D6CEBE !important;
+    margin: 0 auto !important;
+    max-width: 560px !important;
+  }
+}
